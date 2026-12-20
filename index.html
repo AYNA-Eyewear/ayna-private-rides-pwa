@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Book private rides and hourly transportation directly.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>AYNA — Private Rides</title>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar shell">
+    <a class="brand" href="#" aria-label="Private Drive home">
+      <span class="brand-mark">A</span><span>AYNA</span>
+    </a>
+    <span class="availability"><i></i> Taking requests</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE TRANSPORTATION · CHICAGO</div>
+      <h1>Your ride.<br><span>Your time.</span></h1>
+      <p class="hero-copy">A simpler way to book dependable, private transportation — directly, without sharing your personal number.</p>
+      <div class="hero-pills"><span>✦ Direct booking</span><span>✦ Clear estimates</span><span>✦ Flexible hourly rides</span></div>
+    </section>
+
+    <section class="booking-card glass" id="booking">
+      <div class="card-heading">
+        <div><div class="eyebrow">PLAN YOUR JOURNEY</div><h2>Book a ride</h2></div>
+        <div class="secure-icon">⌁</div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Booking type">
+        <button class="mode active" data-mode="distance" role="tab" aria-selected="true">↗ Distance ride</button>
+        <button class="mode" data-mode="hourly" role="tab" aria-selected="false">◷ Hourly booking</button>
+      </div>
+
+      <form id="booking-form">
+        <div class="field-grid">
+          <label class="field full"><span>Pickup location</span><input id="pickup" required placeholder="Where should I pick you up?" autocomplete="street-address"></label>
+          <label class="field full"><span>Destination</span><input id="destination" required placeholder="Where are you going?"></label>
+          <label class="field"><span>Pickup date</span><input id="date" type="date" required></label>
+          <label class="field"><span>Reservation start time</span><input id="time" type="time" required></label>
+          <label class="field"><span>Reservation end time</span><input id="end-time" type="time" required></label>
+          <label class="field"><span>Booking type</span><select id="trip-type"><option value="One-way">One-way</option><option value="Round trip">Round trip</option><option value="Hourly / multiple stops">Hourly / multiple stops</option></select></label>
+          <label class="field"><span>Your name</span><input id="rider-name" required placeholder="Full name" autocomplete="name"></label>
+          <label class="field"><span>Email address</span><input id="email" type="email" required placeholder="you@email.com" autocomplete="email"></label>
+          <label class="field"><span>Passengers</span><select id="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <label class="field"><span>Extra stops</span><select id="stops"><option value="0">No extra stops</option><option value="1">1 extra stop</option><option value="2">2 extra stops</option><option value="3">3 extra stops</option><option value="4">4 extra stops</option><option value="5">5 extra stops</option></select></label>
+          <label class="field"><span>Expected waiting time at stops</span><select id="waiting-minutes"><option value="0">No waiting</option><option value="10">Up to 10 minutes</option><option value="20">Up to 20 minutes</option><option value="30">Up to 30 minutes</option><option value="40">Up to 40 minutes</option><option value="60">Up to 60 minutes</option></select></label>
+          <label class="field full"><span>Stop addresses (one per line)</span><textarea id="stop-addresses" rows="3" placeholder="Enter each additional stop address on a new line"></textarea></label>
+          <label class="field full"><span>Additional notes (optional)</span><input id="notes" placeholder="Luggage, child seat request…"></label>
+        </div>
+
+        <div class="distance-fields mode-fields" id="distance-fields">
+          <div class="field-grid">
+            <label class="field"><span>Estimated distance (miles)</span><input id="miles" type="number" min="1" max="1000" step="0.1" value="10"></label>
+            <label class="field"><span>Estimated duration (minutes)</span><input id="minutes" type="number" min="1" max="1440" value="25"></label>
+          </div>
+        </div>
+        <div class="hourly-fields mode-fields hidden" id="hourly-fields">
+          <label class="field"><span>How many hours?</span><select id="hours"><option value="2">2 hours</option><option value="3">3 hours</option><option value="4" selected>4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option><option value="8">8 hours</option><option value="10">10 hours</option><option value="12">12 hours</option></select></label>
+          <p class="hint">Hourly bookings are reserved in advance. Final availability and any minimum-hour requirement are confirmed by the driver.</p>
+        </div>
+
+        <div class="uber-panel glass-subtle">
+          <div class="uber-heading"><div><b>Uber surge-price match</b><small>Optional — enter the fare shown in your Uber app when surge or extra pricing applies.</small></div><span class="uber-mark">U</span></div>
+          <label class="field uber-field"><span>Uber displayed fare (USD)</span><input id="uber-fare" type="number" min="1" max="10000" step="0.01" placeholder="e.g. 100.00"></label>
+          <label class="check-row"><input id="uber-surge" type="checkbox"><span>Uber fare includes surge / extra charges — apply 10% off that displayed fare.</span></label>
+          <p class="fineprint">AYNA is independent and is not affiliated with Uber. Customer-entered fares are not verified against Uber. Final AYNA quote is subject to driver approval and comparable trip details.</p>
+        </div>
+
+        <div class="estimate-panel">
+          <div><span class="estimate-label">ESTIMATED FARE</span><div class="estimate-amount" id="estimate">$35.00</div><span class="estimate-note" id="estimate-note">Distance-based estimate · USD</span></div>
+          <div class="estimate-breakdown" id="breakdown">Base fare $8.00<br>Distance $20.00<br>Time $7.00</div>
+        </div>
+        <p class="fineprint">Estimate only — not a confirmed quote or reservation. The driver must approve availability and final fare. Tolls, parking, waiting, and other disclosed extras may be separate. No charge is made through this form.</p>
+        <button class="submit-btn" type="submit">Request this ride <span>↗</span></button>
+        <p class="form-status" id="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="payment-section">
+      <div class="section-kicker">SIMPLE & DIRECT</div><h2>Payment options</h2>
+      <p class="section-copy">After your ride is confirmed, pay using your preferred method.</p>
+      <div class="payment-grid">
+        <a class="payment glass" id="zelle-link" href="#" target="_blank" rel="noopener"><span class="pay-icon zelle">Z</span><span><b>Zelle</b><small id="zelle-label">Set up in config</small></span><span class="pay-arrow">↗</span></a>
+        <a class="payment glass" id="venmo-link" href="#" target="_blank" rel="noopener"><span class="pay-icon venmo">V</span><span><b>Venmo</b><small id="venmo-label">Set up in config</small></span><span class="pay-arrow">↗</span></a>
+        <a class="payment glass" id="cashapp-link" href="#" target="_blank" rel="noopener"><span class="pay-icon cashapp">$</span><span><b>Cash App</b><small id="cashapp-label">Set up in config</small></span><span class="pay-arrow">↗</span></a>
+      </div>
+      <p class="fineprint">Only use payment links/handles that you have verified. Never share bank login details or verification codes.</p>
+    </section>
+
+    <section class="safety-note glass">
+      <div class="secure-icon">✓</div><div><b>Safety & privacy come first</b><p>Bookings are requests until AYNA confirms them. Share only the information needed for the ride. Never send payment passwords, bank logins, or verification codes. Do not submit emergency requests through this website — call 911 in an emergency.</p></div>
+    </section>
+
+    <section class="trust-strip glass">
+      <div class="trust-item"><span>01</span><div><b>Request</b><small>Send your trip details</small></div></div>
+      <div class="trust-item"><span>02</span><div><b>Confirm</b><small>Receive availability & final quote</small></div></div>
+      <div class="trust-item"><span>03</span><div><b>Ride</b><small>Pay using your preferred method</small></div></div>
+    </section>
+
+    <footer><div class="brand footer-brand"><span class="brand-mark">A</span><span>AYNA</span></div><p>Private rides · Chicago, Illinois</p><small>© <span id="year"></span> AYNA. All rights reserved.</small></footer>
+  </main>
+  <script src="./config.js"></script><script src="./app.js"></script>
+</body>
+</html>

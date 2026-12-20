@@ -1,0 +1,17 @@
+{
+  "name": "AYNA \u2014 Private Rides",
+  "short_name": "AYNA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#0b1020",
+  "description": "Request private rides and advance reservations directly.",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
